@@ -55,8 +55,9 @@
 
   .nav-links {
     display: flex;
-    gap: 1.75rem;
+    gap: 1.5rem;
     list-style: none;
+    align-items: center;
   }
 
   .nav-links a {
@@ -71,19 +72,17 @@
   .nav-links a:hover { color: rgba(255,255,255,0.9); }
 
   .lang-toggle {
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.06em;
-    color: var(--steel);
+    font-size: 1rem;
     background: none;
-    border: 1px solid rgba(74,144,164,0.4);
-    padding: 3px 10px;
+    border: none;
+    padding: 2px 4px;
     border-radius: 3px;
     cursor: pointer;
-    transition: all 0.2s;
-    margin-left: 1.5rem;
+    transition: opacity 0.2s;
+    opacity: 0.7;
+    line-height: 1;
   }
-  .lang-toggle:hover { background: rgba(74,144,164,0.15); }
+  .lang-toggle:hover { opacity: 1; }
 
   /* ── HERO ── */
   .hero {
@@ -454,23 +453,23 @@
     <li><a href="#outreach" data-lang="en">Outreach</a><a href="#outreach" data-lang="es">Divulgación</a></li>
     <li><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="es">Contacto</a></li>
   </ul>
-  <button class="lang-toggle" onclick="toggleLang()" id="langBtn">ES</button>
+
 </nav>
 
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="hero-inner">
     <div class="hero-text">
-      <div class="badges">
-        <span class="badge">DESI Collaboration</span>
-        <span class="badge">DESC-LSST</span>
-        <span class="badge">SNII Nivel III</span>
-        <span class="badge">Universidad de Guanajuato</span>
-      </div>
       <h1>Gustavo Niz</h1>
       <div class="hero-title">
         <span data-lang="en">Professor — DCI, Universidad de Guanajuato<br>Theoretical &amp; Observational Cosmology · Modified Gravity · Large-Scale Structure</span>
         <span data-lang="es">Profesor Titular B — DCI, Universidad de Guanajuato<br>Cosmología teórica y observacional · Gravedad modificada · Estructura a gran escala</span>
+      </div>
+      <div class="badges" style="margin-top:1.25rem;">
+        <span class="badge">DESI Collaboration</span>
+        <span class="badge">DESC-LSST</span>
+        <span class="badge">SNII Nivel III</span>
+        <span class="badge">Universidad de Guanajuato</span>
       </div>
     </div>
     <div class="hero-photo">
@@ -489,12 +488,12 @@
     <div data-lang="en">
       <p>I am a Professor (Titular B) at the Department of Physics of the Universidad de Guanajuato, León, Mexico. My research focuses on theoretical and observational cosmology, with emphasis on modified gravity, the large-scale structure of the universe, and higher-order statistics in galaxy surveys.</p>
       <p>I am a full member of the <strong>Dark Energy Spectroscopic Instrument (DESI)</strong> collaboration and of the <strong>Rubin Observatory LSST Dark Energy Science Collaboration (DESC-LSST)</strong>.</p>
-      <p>In 2025 I was awarded the <strong>Premio a la Investigación UG "Wenceslao X. López Martín del Campo"</strong>. I hold SNII Level III (SECIHTI).</p>
+      <p>In 2025 I was awarded the <strong>Premio a la Investigación UG "Wenceslao X. López Martín del Campo"</strong>. I hold SNII Nivel III (Secihti).</p>
     </div>
     <div data-lang="es">
       <p>Soy Profesor Titular B en el Departamento de Física de la Universidad de Guanajuato, León, México. Mi investigación se centra en cosmología teórica y observacional, con énfasis en gravedad modificada, estructura a gran escala del universo y estadística de orden superior en censos de galaxias.</p>
       <p>Soy miembro pleno de la colaboración <strong>Dark Energy Spectroscopic Instrument (DESI)</strong> y de la <strong>Rubin Observatory LSST Dark Energy Science Collaboration (DESC-LSST)</strong>.</p>
-      <p>En 2025 recibí el <strong>Premio a la Investigación UG "Wenceslao X. López Martín del Campo"</strong>. Soy miembro del SNII Nivel III (SECIHTI).</p>
+      <p>En 2025 recibí el <strong>Premio a la Investigación UG "Wenceslao X. López Martín del Campo"</strong>. Soy miembro del SNII Nivel III (Secihti).</p>
     </div>
 
     <div class="about-grid">
@@ -503,7 +502,8 @@
         <h3 data-lang="es">Formación académica</h3>
         <p><strong>PhD</strong> — DAMTP, University of Cambridge (2002–2006)<br><em>Supervisor: Prof. Neil Turok</em></p>
         <p><strong>MASt (Part III)</strong> — University of Cambridge (2001–2002)</p>
-        <p><strong>BSc Physics</strong> — UNAM (1995–2001)</p>
+        <p data-lang="en"><strong>BSc Physics</strong> — UNAM (1995–2001)</p>
+        <p data-lang="es"><strong>Licenciatura en Física</strong> — UNAM (1995–2001)</p>
       </div>
       <div class="about-block">
         <h3 data-lang="en">Academic positions</h3>
@@ -826,7 +826,8 @@
   function toggleLang() {
     lang = lang === 'en' ? 'es' : 'en';
     document.body.className = 'lang-' + lang;
-    document.getElementById('langBtn').textContent = lang === 'en' ? 'ES' : 'EN';
+    // Show the flag of the OTHER language (the one you can switch to)
+    document.getElementById('langBtn').textContent = lang === 'en' ? '🇲🇽' : '🇬🇧';
   }
 </script>
 </body>
