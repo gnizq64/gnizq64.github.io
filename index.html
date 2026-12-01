@@ -45,6 +45,12 @@
     height: 52px;
   }
 
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+  }
+
   .nav-name {
     font-family: 'EB Garamond', serif;
     font-size: 1rem;
@@ -72,15 +78,17 @@
   .nav-links a:hover { color: rgba(255,255,255,0.9); }
 
   .lang-toggle {
-    font-size: 1rem;
+    font-size: 1.04rem;
     background: none;
     border: none;
     padding: 2px 4px;
     border-radius: 3px;
     cursor: pointer;
     transition: opacity 0.2s;
-    opacity: 0.7;
+    opacity: 0.85;
     line-height: 1;
+    display: flex;
+    align-items: center;
   }
   .lang-toggle:hover { opacity: 1; }
 
@@ -445,15 +453,17 @@
 
 <!-- NAV -->
 <nav>
-  <a href="#top" class="nav-name">Gustavo Niz</a>
-  <ul class="nav-links">
+  <div class="nav-left">
+    <a href="#top" class="nav-name">Gustavo Niz</a>
+    <ul class="nav-links">
     <li><a href="#about" data-lang="en">About</a><a href="#about" data-lang="es">Perfil</a></li>
     <li><a href="#research" data-lang="en">Research</a><a href="#research" data-lang="es">Investigación</a></li>
     <li><a href="#group" data-lang="en">Group</a><a href="#group" data-lang="es">Grupo</a></li>
     <li><a href="#outreach" data-lang="en">Outreach</a><a href="#outreach" data-lang="es">Divulgación</a></li>
     <li><a href="#contact" data-lang="en">Contact</a><a href="#contact" data-lang="es">Contacto</a></li>
-  </ul>
-
+    <li><button class="lang-toggle" onclick="toggleLang()" id="langBtn" title="Switch language">🇲🇽</button></li>
+    </ul>
+  </div>
 </nav>
 
 <!-- HERO -->
